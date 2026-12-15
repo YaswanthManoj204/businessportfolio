@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #F6F3EE;
+  --bg-secondary: #ECE7DF;
+  --bg-dark: #181715;
+  --ink-primary: #1A1917;
+  --ink-secondary: #5C5852;
+  --ink-muted: #8A847C;
+  --accent: #9A6E44;
+  --accent-hover: #7D5632;
+  --border-light: #DCD6CC;
+  --border-dark: #2E2C29;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #F6F3EE;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.8vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 3.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.editorial-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  line-height: 1.38;
+  font-weight: 400;
+}
+
+.eyebrow-label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Rich text article styling */
+.editorial-prose {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--ink-primary);
+}
+
+.editorial-prose p {
+  margin-bottom: 1.5rem;
+}
+
+.editorial-prose h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1.18;
+  font-weight: 500;
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  color: var(--ink-primary);
+}
+
+.editorial-prose h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.25;
+  font-weight: 500;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.editorial-prose blockquote {
+  margin: 2.25rem 0;
+  padding: 0.5rem 0 0.5rem 1.75rem;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.42;
+  color: var(--ink-primary);
+}
+
+.editorial-prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 1.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.65rem;
+}
+
+.editorial-prose a {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editorial-prose img {
+  margin: 2.25rem 0;
+  width: 100%;
+  height: auto;
+}
+
+.editorial-prose figure {
+  margin: 2.25rem 0;
+}
+
+.editorial-prose figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink-secondary);
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  border-bottom: 1px solid var(--border-light);
+  padding: 0.75rem 0.5rem;
+  text-align: left;
+}
+
+.editorial-prose th {
+  font-weight: 600;
+  border-bottom-color: var(--ink-primary);
+}
+
+.editorial-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-light);
+  margin: 2.5rem 0;
+}
+
+.editorial-prose pre {
+  background-color: var(--bg-dark);
+  color: #F6F3EE;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  margin: 2rem 0;
+}

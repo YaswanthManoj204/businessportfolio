@@ -1,0 +1,46 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+{% if dashboard_metrics %}
+<div style="margin-bottom: 24px; padding: 18px 20px; background: #faf8f5; border: 1px solid #dcd6cc;">
+  <h2 style="margin: 0 0 14px 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: #5c5852;">
+    Editorial &amp; Enquiry Overview
+  </h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px;">
+    <div style="padding: 12px; background: #fff; border: 1px solid #e6e1d8;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #7a746c;">Total Articles</div>
+      <div style="font-size: 24px; font-weight: 600; color: #1a1917;">{{ dashboard_metrics.total_blogs }}</div>
+    </div>
+    <div style="padding: 12px; background: #fff; border: 1px solid #e6e1d8;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #7a746c;">Published</div>
+      <div style="font-size: 24px; font-weight: 600; color: #2e5c3e;">{{ dashboard_metrics.published_blogs }}</div>
+    </div>
+    <div style="padding: 12px; background: #fff; border: 1px solid #e6e1d8;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #7a746c;">Drafts</div>
+      <div style="font-size: 24px; font-weight: 600; color: #8a6d3b;">{{ dashboard_metrics.draft_blogs }}</div>
+    </div>
+    <div style="padding: 12px; background: #fff; border: 1px solid #e6e1d8;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #7a746c;">Scheduled</div>
+      <div style="font-size: 24px; font-weight: 600; color: #4a5c7a;">{{ dashboard_metrics.scheduled_blogs }}</div>
+    </div>
+    <div style="padding: 12px; background: #fff; border: 1px solid #e6e1d8;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #7a746c;">Total Enquiries</div>
+      <div style="font-size: 24px; font-weight: 600; color: #1a1917;">{{ dashboard_metrics.total_enquiries }}</div>
+    </div>
+    <div style="padding: 12px; background: #fff; border: 1px solid #e6e1d8;">
+      <div style="font-size: 11px; text-transform: uppercase; color: #7a746c;">Unread Enquiries</div>
+      <div style="font-size: 24px; font-weight: 600; color: #9a3b3b;">{{ dashboard_metrics.unread_enquiries }}</div>
+    </div>
+  </div>
+  {% if dashboard_metrics.recent_blogs %}
+  <div style="font-size: 12px; color: #5c5852;">
+    <strong>Recently Updated Articles:</strong>
+    {% for post in dashboard_metrics.recent_blogs %}
+      <a href="{% url 'admin:blog_blogpost_change' post.pk %}" style="margin-left: 10px; color: #7d5632;">{{ post.title }} ({{ post.get_status_display }})</a>{% if not forloop.last %} ·{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{{ block.super }}
+{% endblock %}
