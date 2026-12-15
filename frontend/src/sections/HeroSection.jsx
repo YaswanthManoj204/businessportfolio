@@ -101,15 +101,13 @@ export default function HeroSection({ profile }) {
               className="relative w-full max-w-[360px]"
             >
               <div className="aspect-[4/5] w-full overflow-hidden bg-[var(--bg-secondary)]">
-                {profile.hero_portrait && (
-                  <img
-                    src={profile.hero_portrait}
-                    alt={profile.hero_portrait_alt || profile.full_name}
-                    loading="eager"
-                    decoding="sync"
-                    className="h-full w-full object-cover object-top"
-                  />
-                )}
+                <img
+                  src={profile.hero_portrait || '/media/demo/portrait-hero.jpg'}
+                  alt={profile.hero_portrait_alt || profile.full_name}
+                  loading="eager"
+                  decoding="sync"
+                  className="h-full w-full object-cover object-top"
+                />
               </div>
               <figcaption className="mt-3 flex items-center justify-between border-t border-[var(--border-light)] pt-3 text-xs text-[var(--ink-secondary)]">
                 <span>{profile.full_name}</span>

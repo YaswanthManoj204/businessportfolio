@@ -18,13 +18,11 @@ export default function AboutSection({ profile }) {
               <h2 className="section-title text-[var(--ink-primary)] mb-8">
                 {profile.about_heading}
               </h2>
-              {profile.about_image && (
-                <EditorialImage
-                  src={profile.about_image}
-                  alt={profile.about_image_alt || 'Advisory office interior'}
-                  aspectClass="aspect-[4/3]"
-                />
-              )}
+              <EditorialImage
+                src={profile.about_image || '/media/demo/office-about.jpg'}
+                alt={profile.about_image_alt || 'Advisory office interior'}
+                aspectClass="aspect-[4/3]"
+              />
             </div>
           </div>
 
