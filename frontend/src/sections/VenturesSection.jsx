@@ -19,6 +19,7 @@ export default function VenturesSection({ ventures = [] }) {
         <div className="space-y-20 md:space-y-24">
           {ventures.map((venture, idx) => {
             const reversed = idx % 2 === 1
+            const hasImage = Boolean(venture.cover_image)
             return (
               <motion.article
                 key={venture.id}
@@ -28,15 +29,17 @@ export default function VenturesSection({ ventures = [] }) {
                 variants={fadeUpVariant}
                 className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
               >
-                <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
-                  <EditorialImage
-                    src={venture.cover_image}
-                    alt={venture.cover_image_alt || venture.name}
-                    aspectClass="aspect-[16/10]"
-                  />
-                </div>
+                {hasImage && (
+                  <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}>
+                    <EditorialImage
+                      src={venture.cover_image}
+                      alt={venture.cover_image_alt || venture.name}
+                      aspectClass="aspect-[16/10]"
+                    />
+                  </div>
+                )}
 
-                <div className={`lg:col-span-5 ${reversed ? 'lg:order-1' : ''}`}>
+                <div className={hasImage ? `lg:col-span-5 ${reversed ? 'lg:order-1' : ''}` : 'lg:col-span-8'}>
                   <div className="flex items-center gap-4 text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-4">
                     <span>{venture.industry}</span>
                     {venture.founded_year && (

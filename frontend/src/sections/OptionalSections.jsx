@@ -16,6 +16,16 @@ export function AchievementsSection({ achievements = [] }) {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
           {achievements.map((item) => (
             <article key={item.id} className="border-t border-[var(--border-light)] pt-6">
+              {item.image && (
+                <div className="mb-5 overflow-hidden border border-[var(--border-light)] bg-[var(--bg-secondary)]">
+                  <EditorialImage
+                    src={item.image}
+                    alt={item.image_alt || item.title}
+                    aspectClass="aspect-[16/10]"
+                    className="w-full"
+                  />
+                </div>
+              )}
               <div className="flex items-baseline justify-between gap-4 mb-2">
                 <span className="eyebrow-label text-[var(--ink-muted)]">{item.awarding_organisation}</span>
                 <span className="font-display text-xl tabular-nums text-[var(--accent-hover)]">{item.year}</span>
